@@ -1,10 +1,8 @@
 # OBS Chess Board
 
-**[Download the 3D sets build](https://github.com/understandingothers789-pixel/OBS-Chess-Board/raw/refs/heads/main/downloads/obs-chess-board.html)** with Jade Vault and Candy Club.
+**[Download OBS Chess Board with Jade Vault and Candy Club](https://github.com/understandingothers789-pixel/OBS-Chess-Board/raw/refs/heads/main/downloads/OBS-Chess-Board.zip)**
 
-**[Download OBS Chess Board v1.0.0](https://github.com/understandingothers789-pixel/OBS-Chess-Board/releases/download/v1.0.0/obs-chess-board.html)**
-
-Save the HTML file and open it in a current Chrome or Edge window. The board runs offline from the file.
+Save the ZIP file, extract it, and double-click `obs-chess-board.html` inside to open the board in Chrome or Edge. The board runs offline.
 
 ## Make your first short
 
