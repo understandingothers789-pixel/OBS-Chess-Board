@@ -28,6 +28,7 @@ export const palettes = {
   "Archive Walnut": ["#b79577", "#694939"],
   "Arcade Violet": ["#c8bbec", "#645494"],
   "Peach Milk": ["#f9ead8", "#d88f8d"],
+  "Moss Stone": ["#dfd6bb", "#64847c"],
   "Jade": ["#abd4be", "#39776e"],
   "Peach Soda": ["#ffe0bd", "#ea887e"],
   "Neon Slate": ["#b6cddc", "#405b72"],
@@ -79,6 +80,7 @@ export const presetNames = [
   "Slide",
   "Soft landing",
   "Flip",
+  "Spin",
   "Zoom",
   "Capture pulse",
   "Ghost trail",
@@ -178,7 +180,7 @@ const motionSchema = z.object({
   accentColor: color.optional(),
   accentSpread: z.number().min(0.5).max(2).optional(),
 });
-export const fullDepthSets = ["Staunton 3D", "Ice & Ember", "Gold & Obsidian", "Sugar Pop"] as const;
+export const fullDepthSets = ["Staunton 3D", "Ice & Ember", "Gold & Obsidian", "Sugar Pop", "Regency"] as const;
 export const depthSets = [
   "Studio Ink",
   "Tactics Rim",
@@ -200,7 +202,7 @@ export const pieceSets = [
   "Custom",
 ] as const;
 const pieceSet = z.enum(pieceSets);
-export const boardFinishes = ["Flat", "Satin", "Woodgrain", "Beveled", "Pillow"] as const;
+export const boardFinishes = ["Flat", "Satin", "Woodgrain", "Beveled", "Pillow", "Terrace"] as const;
 
 export const styleSchema = z.object({
   light: color,
@@ -311,9 +313,9 @@ export const defaultStyle: Style = {
 export function newMotion(preset: Motion["preset"] = "Slide"): Motion {
   const motion: Motion = {
     preset,
-    before: 220,
-    travel: 420,
-    after: 520,
+    before: 50,
+    travel: 400,
+    after: 50,
     easing: "Gentle deceleration",
     lift: 0,
     rotation: 0,
@@ -327,30 +329,46 @@ export function newMotion(preset: Motion["preset"] = "Slide"): Motion {
   };
   if (preset === "Soft landing")
     Object.assign(motion, {
-      travel: 560,
       easing: "Ease out",
       lift: 0.23,
       peakScale: 1.12,
     });
   if (preset === "Flip")
     Object.assign(motion, {
-      travel: 680,
       easing: "Smooth",
       rotation: 360,
       lift: 0.29,
       peakScale: 1.17,
     });
+  if (preset === "Spin")
+    Object.assign(motion, { easing: "Smooth", rotation: 360, peakScale: 1.08 });
   if (preset === "Zoom")
-    Object.assign(motion, { travel: 620, peakScale: 1.13 });
+    Object.assign(motion, { peakScale: 1.13 });
   if (preset === "Ghost trail")
     Object.assign(motion, {
-      travel: 600,
       easing: "Ease out",
       lift: 0.11,
       peakScale: 1.09,
     });
   if (preset === "Capture pulse") motion.follow = "Pulse";
   return motion;
+}
+
+export function withMotionPreset(motion: Motion, preset: Motion["preset"]): Motion {
+  const next = {
+    ...newMotion(preset),
+    shorts: motion.shorts,
+    before: motion.before,
+    after: motion.after,
+    follow: motion.follow,
+    delay: motion.delay,
+    followDuration: motion.followDuration,
+    accentColor: motion.accentColor,
+    accentSpread: motion.accentSpread,
+  };
+  if (preset === "Capture pulse" && next.follow === "None")
+    next.follow = "Pulse";
+  return next;
 }
 
 export function position(fen: string) {

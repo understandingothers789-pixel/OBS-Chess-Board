@@ -1,6 +1,6 @@
 # OBS Chess Board
 
-**[Download OBS Chess Board with Jade Vault and Candy Club](https://github.com/understandingothers789-pixel/OBS-Chess-Board/raw/refs/heads/main/downloads/OBS-Chess-Board.zip)**
+**[Download OBS Chess Board with Moss Terrace, Jade Vault and Candy Club](https://github.com/understandingothers789-pixel/OBS-Chess-Board/raw/refs/heads/main/downloads/OBS-Chess-Board.zip)**
 
 Save the ZIP file, extract it, and double-click `obs-chess-board.html` inside to open the board in Chrome or Edge. The board runs offline.
 
@@ -18,9 +18,12 @@ Choose a move in **Moves & puzzle**. The **Shorts effects** panel appears below 
 | Control | What viewers see |
 | --- | --- |
 | **Countdown** | A one- to five-second timer on an empty square and a shrinking border. The timer runs before the move’s hint, hold and meme. Enter a question in **Top caption until landing**. In **Captions**, set the answer to **On landing**. Choose outside captions to leave every square visible. |
+| **Motion** | Choose **Spin** to turn a piece once in the plane of the board, or **Flip** to see the side of a 3D piece. Selecting a motion previews it on the current move. |
 | **Comet** | A tapering trail follows the piece through its actual slide, jump or flip and disappears on landing. |
 | **Attacks** | Animated arrows and brackets pick out up to two attacked pieces, prioritizing the king and queen. Discovered checks start at the checking piece. With no targets, **Move trace** shows the path just played. The lines describe attacks, including attacks by pinned pieces. They do not predict the best reply. |
 | **Badge** | A symbol pops onto the upper right of the destination. Both move squares take its color. Pick `!!`, `!`, `!?`, `?!`, `?` or `??` yourself. The board does not score the move. |
+
+New moves take 0.5 seconds by default, with 50 ms before, 400 ms in motion and 50 ms after. Countdown, overlays and follow-up effects can extend this. Existing projects and the timed puzzle keep their authored timing.
 
 **Accent** sets the timer, trail and arrow color. **Reveal** sets how long the lines and badge stay up. A longer reveal extends short moves without changing the saved after hold. **Replay move** includes the full countdown. When you change a trail, line or badge, playback skips straight to the motion. Click the **Shorts** timeline row to inspect a frame. The effects are saved in projects and Move Looks. Attack lines update to match each new position.
 
@@ -38,9 +41,11 @@ After you paste a PGN, click any move in the numbered White and Black columns. T
 
 ### Board appearance and drawing
 
-**Appearance** includes square palettes, five finishes, custom colors, and ready-made board looks. In **Piece library**, filter by source and pick **White**, **Black**, or **Both** before choosing an artwork card. Open **Full set and credits** to inspect all twelve pieces, see the artist, and follow the source link. The Lichess sets include Cburnett, Merida, Chessnut, Fantasy, RhosGFX, Spatial, and Kiwen Suwi. Firi comes from PyChess Variants. New PGNs keep your current appearance. [Artwork credits](obs-board/PIECE-ARTWORK-NOTICE.txt)
+**Appearance** includes square palettes, six finishes, custom colors, and ready-made board looks. In **Piece library**, filter by source and pick **White**, **Black**, or **Both** before choosing an artwork card. Open **Full set and credits** to inspect all twelve pieces, see the artist, and follow the source link. The Lichess sets include Cburnett, Merida, Chessnut, Fantasy, RhosGFX, Spatial, and Kiwen Suwi. Firi comes from PyChess Variants. New PGNs keep your current appearance. [Artwork credits](obs-board/PIECE-ARTWORK-NOTICE.txt)
 
 Projects saved with Chess.com’s Neo setting open with Cburnett artwork. The release uses Cburnett as the default and as the fallback for missing local assets or unavailable depth rendering. Embedded custom artwork stays with the project. [Neo provenance and compatibility](obs-board/NEO-ARTWORK-NOTICE.txt)
+
+Choose **Appearance → Creator looks → Moss Terrace** for a 43° view with ivory and midnight pieces on a muted green board. The **Terrace** board finish applies the same angle to other artwork. Select **Flat** to return to a top-down view. Moss Terrace and Jade Vault share the new carved knight profile.
 
 In **Appearance → Creator looks**, select **Jade Vault** for faceted gold and obsidian pieces on beveled jade squares or **Candy Club** for rounded vanilla and blueberry pieces on raised peach and coral tiles. Both 3D looks set the board and both sides at once. You can then customize either side in **Piece library**.
 

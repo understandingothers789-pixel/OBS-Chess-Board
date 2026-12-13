@@ -75,6 +75,10 @@ export const artworkCredit: Record<PieceSet, ArtworkCredit> = {
     site: "OBS Chess Board",
     credit: "Original faceted Staunton pieces with gilt base rings.",
   },
+  Regency: {
+    site: "OBS Chess Board",
+    credit: "Original ivory and midnight Staunton pieces with carved knights.",
+  },
   "Sugar Pop": {
     site: "OBS Chess Board",
     credit: "Original rounded Staunton pieces with candy lacquer.",

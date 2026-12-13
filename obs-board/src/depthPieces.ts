@@ -56,7 +56,9 @@ export function depthFrame(
       : illustratedMesh(type, set === "Tactics Rim");
     geometry.set(geometryKey, model);
   }
-  const yaw = ((pose + (full ? (type === "n" ? -24 : 16) : 0)) * Math.PI) / 180;
+  const carved = set === "Regency" || set === "Gold & Obsidian";
+  const facing = type === "n" ? (carved ? -8 : -24) : 16;
+  const yaw = ((pose + (full ? facing : 0)) * Math.PI) / 180;
   const tilt = full ? 0.3 : 0.13;
   const pixels = new ImageData(spriteSize, spriteSize);
   // Rasterization is synchronous. Only the finished pixels enter the frame cache.
@@ -68,7 +70,9 @@ export function depthFrame(
   const candy = set === "Sugar Pop";
   const glazed = set === "Ice & Ember" || candy || gold;
   const white = key[0] === "w";
-  const color = gold
+  const color = set === "Regency"
+    ? white ? [255, 249, 222] : [29, 43, 61]
+    : gold
     ? white ? [255, 198, 83] : [36, 43, 60]
     : candy
     ? white ? [255, 252, 226] : [86, 56, 183]
@@ -91,12 +95,14 @@ export function depthFrame(
       yaw,
       tilt,
       full ? 1 : edge / 75,
-      color,
+      carved && (type === "n" || type === "b" || type === "k") && mesh.bands?.[0]
+        ? white ? [45, 35, 27] : [255, 214, 122]
+        : color,
       bold,
       glazed,
       gold,
     );
-  if (bold || glazed) {
+  if (bold || glazed || carved) {
     // A one-pixel keyline keeps the rim legible on both board colors.
     const rgba = pixels.data;
     for (let i = spriteSize + 1; i < depth.length - spriteSize - 1; i++) {
@@ -108,10 +114,10 @@ export function depthFrame(
           depth[i + spriteSize] !== -Infinity)
       )
         continue;
-      if (white && (gold || candy)) {
+      if (white && (carved || candy)) {
         rgba[i * 4] = 76;
         rgba[i * 4 + 1] = gold ? 48 : 32;
-        rgba[i * 4 + 2] = gold ? 15 : 87;
+        rgba[i * 4 + 2] = carved ? 15 : 87;
         continue;
       }
       rgba[i * 4] *= 0.55;

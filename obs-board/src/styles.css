@@ -271,6 +271,21 @@ button.dark:hover {
 .board .dark {
   color: var(--dark-ink);
 }
+/* Project the interactive surface and all of its overlays together. */
+.board[data-board-finish="Terrace"] {
+  transform: perspective(310cqw) rotateX(43deg) scale(.865);
+  border-radius: .6cqw;
+  box-shadow: 0 0 0 .35cqw #c0a16b, 0 0 0 1.1cqw #273b39,
+    0 2.6cqw 0 1.1cqw #142323, 0 3.5cqw 3cqw #0008;
+}
+.board[data-board-finish="Terrace"] .tile {
+  background-image: linear-gradient(140deg, #fff8df14, #071c2010);
+  box-shadow: inset 0 0 0 .07cqw #17373924;
+}
+.board[data-board-finish="Terrace"] .piece-visual {
+  transform: scale(1.08, 1.14);
+  filter: drop-shadow(0 .6cqw .28cqw #10212266);
+}
 .board[data-board-finish="Beveled"] .tile {
   background-image: linear-gradient(135deg, #fffbe62b, transparent 48%, #032b2924);
   box-shadow: inset 0.23cqw 0.23cqw #fffde34a, inset -0.23cqw -0.23cqw #062c3855;
@@ -1332,6 +1347,14 @@ dialog > * + * {
   gap: 5px;
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
+.shorts-tools {
+  grid-template-columns: 1.25fr repeat(4, minmax(0, 1fr));
+}
+.shorts-options button[aria-pressed="true"],
+.shorts-tools button[aria-expanded="true"] {
+  background: #2b5244;
+  border-color: #92edca;
+}
 .shorts-tools button,
 .badge-choices button {
   display: grid;
@@ -1395,7 +1418,7 @@ dialog > * + * {
 .shorts-question input {
   width: 100%;
 }
-@media (max-width: 365px) {
+@media (max-width: 450px) {
   .shorts-tools {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }

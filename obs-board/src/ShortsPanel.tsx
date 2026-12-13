@@ -1,7 +1,8 @@
-import React, { memo, useMemo } from "react";
-import { Timer, Orbit, GitFork, Play, Sparkles } from "lucide-react";
+import React, { memo, useMemo, useState } from "react";
+import { RotateCw, Timer, Orbit, GitFork, Play, Sparkles } from "lucide-react";
 import {
   badgeColors,
+  presetNames,
   phaseStart,
   revealDuration,
   type Badge,
@@ -16,17 +17,20 @@ type Props = {
   layout: Style["captionLayout"];
   changeLayout: (layout: NonNullable<Style["captionLayout"]>) => void;
   apply: (next: Shorts | undefined, mode: "full" | "move" | "still") => void;
+  applyMotion: (preset: Node["motion"]["preset"]) => void;
   replay: () => void;
   seek: (at: number) => void;
 };
 export const ShortsPanel = memo(function ShortsPanel({
   node,
   apply,
+  applyMotion,
   replay,
   seek,
   layout,
   changeLayout,
 }: Props) {
+  const [motionOpen, setMotionOpen] = useState(false);
   const fx = node.motion.shorts;
   const to = node.move?.to;
   const lines = useMemo(
@@ -107,7 +111,20 @@ export const ShortsPanel = memo(function ShortsPanel({
           </span>{" "}
           Badge
         </button>
+        <button aria-expanded={motionOpen} onClick={() => setMotionOpen(!motionOpen)}>
+          <RotateCw /> Motion
+        </button>
       </div>
+      {motionOpen && (
+        <div className="shorts-options" role="group" aria-label="Motion choices">
+          {presetNames.map((preset) => (
+            <button key={preset} aria-pressed={node.motion.preset === preset}
+              onClick={() => applyMotion(preset)}>
+              {preset}
+            </button>
+          ))}
+        </div>
+      )}
       {!fx && (
         <p className="muted small">
           {route

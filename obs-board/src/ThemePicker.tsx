@@ -45,6 +45,13 @@ const looks = [
 
 const creatorLooks = [
   {
+    name: "Moss Terrace",
+    caption: "Angled board · ivory and midnight",
+    palette: "Moss Stone",
+    pieces: "Regency",
+    finish: "Terrace",
+  },
+  {
     name: "Jade Vault",
     caption: "Faceted gold and obsidian · 3D",
     palette: "Jade",
@@ -102,7 +109,7 @@ export function ThemePicker({
     return style.light === light && style.dark === dark;
   };
   const paired = (pieces: Style["pieceSet"]) =>
-    pieces === "Gold & Obsidian" || pieces === "Sugar Pop";
+    pieces === "Gold & Obsidian" || pieces === "Sugar Pop" || pieces === "Regency";
   const matches = ({ palette, pieces, finish }: Look) =>
     isPalette(palette) &&
     style.pieceSet === pieces &&

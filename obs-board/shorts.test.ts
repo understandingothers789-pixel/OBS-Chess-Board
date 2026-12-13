@@ -28,6 +28,7 @@ test("a timer precedes a move and cue-sheet times scale with replay speed", () =
   const p = newFromPgn("1. e4 e5 *");
   const move = p.nodes[1];
   const old = clipDuration(move);
+  expect(old).toBe(500);
   move.motion.shorts = {
     countdown: 2,
     lines: true,
@@ -36,16 +37,16 @@ test("a timer precedes a move and cue-sheet times scale with replay speed", () =
     revealMs: 1250,
   };
   expect(phaseStart(move, "Before move")).toBe(2000);
-  expect(phaseStart(move, "During move")).toBe(2220);
-  expect(clipDuration(move)).toBe(3890);
+  expect(phaseStart(move, "During move")).toBe(2050);
+  expect(clipDuration(move)).toBe(3700);
   expect(
     recordingCues(timeline(p.nodes), [], 2).map((cue) => [cue.at, cue.text]),
   ).toEqual([
     [0, "Puzzle countdown"],
-    [1110, "Comet trail"],
-    [1320, "e4"],
-    [1320, "Move trace · Badge !"],
-    [2265, "e5"],
+    [1025, "Comet trail"],
+    [1225, "e4"],
+    [1225, "Move trace · Badge !"],
+    [2075, "e5"],
   ]);
   expect(validateProject(p).nodes[1].motion.shorts).toEqual(move.motion.shorts);
   move.motion.shorts.countdown = 500;

@@ -17,7 +17,7 @@ import {
   isAccentEffect,
   overlayPlacementLabel,
   followNames,
-  newMotion,
+  withMotionPreset,
   phases,
   phaseStart,
   presetNames,
@@ -92,19 +92,7 @@ export const Inspector = memo(function Inspector({
       draft.motion[key] = value;
     });
   function applyMotionPreset(preset: Motion["preset"]) {
-    const next = {
-      ...newMotion(preset),
-      shorts: motion.shorts,
-      before: motion.before,
-      after: motion.after,
-      follow: motion.follow,
-      delay: motion.delay,
-      followDuration: motion.followDuration,
-      accentColor: motion.accentColor,
-      accentSpread: motion.accentSpread,
-    };
-    if (preset === "Capture pulse" && next.follow === "None")
-      next.follow = "Pulse";
+    const next = withMotionPreset(motion, preset);
     editNode((draft) => {
       draft.motion = next;
     });

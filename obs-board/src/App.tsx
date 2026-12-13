@@ -60,6 +60,8 @@ import {
   newFromPgn,
   newId,
   newMotion,
+  withMotionPreset,
+  type Motion,
   newProject,
   openProject,
   pathTo,
@@ -115,6 +117,7 @@ function timedPuzzle() {
     ...newMotion("Flip"),
     before: 0,
     travel: 700,
+    after: 520,
     shorts: {
       countdown: 3,
       question,
@@ -158,6 +161,7 @@ function example() {
   first.motion = {
     ...newMotion("Flip"),
     before: 720,
+    travel: 680,
     after: 1250,
     follow: "Target ring",
   };
@@ -165,10 +169,12 @@ function example() {
     { ...makeMark("arrow", "h5", "f6"), phase: "Before move" },
     { ...makeMark("fill", "f6"), color: "#55d9bc" },
   ];
-  p.nodes[2].motion.after = 750;
+  Object.assign(p.nodes[2].motion, { before: 220, travel: 420, after: 750 });
   p.nodes[3].motion = {
     ...newMotion("Soft landing"),
     follow: "Pulse",
+    before: 220,
+    travel: 560,
     after: 1100,
   };
   p.assets = [{ id: "fork-gif", name: "Fork example.gif", data: EXAMPLE_GIF }];
@@ -1101,28 +1107,37 @@ function Editor() {
     project.title.replace(/[^\p{L}\p{N} -]/gu, "").trim() || "Chess Board";
   const updateProject = useStableAction(edit);
   const playSelected = useStableAction(() => play(clip));
+  function audition(mode: "full" | "move" | "still") {
+    if (mode === "still" || !clip) return;
+    const updated = projectRef.current.nodes.find(
+      (step) => step.id === node.id,
+    );
+    if (!updated) return;
+    // Earlier clips haven't changed. Audition the new clip length immediately.
+    const latest = {
+      ...clip,
+      node: updated,
+      end: clip.start + clipDuration(updated),
+    };
+    play(
+      latest,
+      undefined,
+      mode === "full" ? 0 : phaseStart(updated, "During move"),
+    );
+  }
+  const applyMotion = useStableAction((preset: Motion["preset"]) => {
+    editNode((step) => {
+      step.motion = withMotionPreset(step.motion, preset);
+    });
+    audition("move");
+  });
   const applyShorts = useStableAction(
     (next: Shorts | undefined, mode: "full" | "move" | "still") => {
       editNode((step) => {
         if (next) step.motion.shorts = next;
         else delete step.motion.shorts;
       });
-      if (mode === "still" || !clip) return;
-      const updated = projectRef.current.nodes.find(
-        (step) => step.id === node.id,
-      );
-      if (!updated) return;
-      // Earlier clips haven't changed. Audition the new clip length immediately.
-      const latest = {
-        ...clip,
-        node: updated,
-        end: clip.start + clipDuration(updated),
-      };
-      play(
-        latest,
-        undefined,
-        mode === "full" ? 0 : phaseStart(updated, "During move"),
-      );
+      audition(mode);
     },
   );
   const inspectOverlay = useStableAction((overlayId: string) => {
@@ -1295,6 +1310,7 @@ function Editor() {
           layout={project.style.captionLayout}
           changeLayout={captionLayout}
           apply={applyShorts}
+          applyMotion={applyMotion}
           replay={playSelected}
           seek={previewMove}
         />

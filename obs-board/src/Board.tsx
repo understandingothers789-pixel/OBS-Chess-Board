@@ -655,7 +655,7 @@ export function Board({
         )}
         {artwork.map((piece) => {
           const { x, y, source, set } = piece;
-          const hasDepth = isDepthSet(set);
+          const hasDepth = isDepthSet(set) && motion?.preset !== "Spin";
           let shiftX = 0,
             shiftY = 0,
             rotation = 0,

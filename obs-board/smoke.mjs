@@ -469,7 +469,7 @@ try {
   );
   const reactionProject = JSON.parse(await readFile(reactionSave, "utf8"));
   const authoredMove = reactionProject.nodes[1];
-  assert.equal(authoredMove.motion.before, 220);
+  assert.equal(authoredMove.motion.before, 50);
   assert.equal(authoredMove.motion.preset, "Ghost trail");
   assert.equal(authoredMove.motion.follow, "Confetti");
   assert.equal(authoredMove.motion.accentColor, "#65cdec");
@@ -690,7 +690,7 @@ try {
     .locator("summary")
     .filter({ hasText: "Fine-tune timing and motion" })
     .click();
-  await expect(page.getByLabel("Before hold (ms)")).toHaveValue("220");
+  await expect(page.getByLabel("Before hold (ms)")).toHaveValue("50");
   await page.getByLabel("Before hold (ms)").fill("0");
   await expect(page.getByLabel("Before hold (ms)")).toHaveValue("0");
   await expect(
@@ -823,7 +823,7 @@ try {
   await expect(page.locator(".record-cues")).toContainText(
     "Explain the centre pawn",
   );
-  await expect(page.getByLabel("Range runtime")).toHaveText("1.16 s");
+  await expect(page.getByLabel("Range runtime")).toHaveText("0.50 s");
   await button("Replay range").click();
   await expect(captureStage).toHaveAttribute("data-playing", "true");
   await expect(captureStage).toHaveAttribute("data-playing", "false");
@@ -897,11 +897,19 @@ try {
   const longImage = captureBoard.locator(".media-overlay img");
   await page.getByLabel("Seek selected move").fill("6030");
   await expect(longImage).toHaveAttribute("src", /^data:image\/png/);
+  // Wait for frame 150 (red) to reach capture before checking that it freezes.
+  const gifPixel = () => longImage.evaluate(async (image) => {
+    await image.decode();
+    const context = document.createElement("canvas").getContext("2d");
+    context.drawImage(image, 0, 0);
+    return Array.from(context.getImageData(0, 0, 1, 1).data);
+  });
+  await expect.poll(gifPixel).toEqual([255, 30, 30, 255]);
   const currentFrame = await longImage.getAttribute("src");
   await page.waitForTimeout(220);
   await expect(longImage).toHaveAttribute("src", currentFrame);
   await page.getByLabel("Seek selected move").fill("6070");
-  await expect.poll(() => longImage.getAttribute("src")).not.toBe(currentFrame);
+  await expect.poll(gifPixel).toEqual([30, 255, 30, 255]);
   const replacedSquare = await captureBoard
     .locator(".media-overlay")
     .getAttribute("data-overlay-square");
@@ -962,7 +970,7 @@ try {
     page
       .getByRole("region", { name: "Move timeline" })
       .getByRole("button", { name: /During move/ }),
-  ).toContainText("0.22 s");
+  ).toContainText("0.15 s");
   await longOverlay
     .getByRole("button", { name: "Remove overlay", exact: true })
     .click();
@@ -972,7 +980,7 @@ try {
         window.obsChessBoard.getTimeline().moves[1].end -
         window.obsChessBoard.getTimeline().moves[1].start,
     ),
-    1160,
+    500,
   );
 
   await page.getByLabel("New meme style").selectOption("spill");
@@ -1396,7 +1404,7 @@ try {
   const cueBody = await readFile(cueExport, "utf8");
   assert.match(cueBody, /2.40 s/);
   assert.match(cueBody, /0.00 s  Narration  Take the center/);
-  assert(cueBody.includes(`${(1.3 / fitted.rate).toFixed(2)} s  Land  d4`));
+  assert(cueBody.includes(`${(1.1 / fitted.rate).toFixed(2)} s  Land  d4`));
   const playStart = performance.now();
   await button("Replay range").click();
   await expect(captureStage).toHaveAttribute("data-playing", "true");
@@ -1815,7 +1823,7 @@ try {
   await setArtwork("Staunton 3D");
   await seekTime(400);
   await expect(captureBoard.locator(".moving-piece canvas")).toHaveCount(2);
-  await seekTime(900);
+  await seekTime(500);
   await expect(depthBoard("g1")).toHaveAttribute("data-pose", "0");
   await expect(depthBoard("f1")).toHaveAttribute("data-pose", "0");
 
@@ -1843,7 +1851,7 @@ try {
   );
   await seekTime(
     await page.evaluate(
-      () => window.obsChessBoard.getTimeline().duration - 200,
+      () => window.obsChessBoard.getTimeline().duration - 25,
     ),
   );
   await expect(depthBoard("e2")).toHaveCount(0);
@@ -2012,8 +2020,15 @@ try {
   await reopened.setViewportSize({ width: 384, height: 384 });
   await button("Appearance").click();
   const creatorLooks = page.getByRole("region", { name: "Creator looks" });
-  await expect(creatorLooks.locator('canvas[data-depth="3d"]')).toHaveCount(6);
+  await expect(creatorLooks.locator('canvas[data-depth="3d"]')).toHaveCount(8);
   const newLooks = [
+    {
+      label: "Moss Terrace",
+      set: "Regency",
+      light: "#dfd6bb",
+      finish: "Terrace",
+      screenshot: "creator-terrace.png",
+    },
     {
       label: "Jade Vault",
       set: "Gold & Obsidian",
@@ -2128,7 +2143,7 @@ try {
       .locator(".shorts-tools button")
       .evaluateAll(
         (buttons) =>
-          buttons.length === 4 &&
+          buttons.length === 5 &&
           buttons.every((b) => b.scrollWidth <= b.clientWidth),
       ),
   );

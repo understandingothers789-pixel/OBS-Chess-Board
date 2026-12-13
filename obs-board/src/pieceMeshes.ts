@@ -249,6 +249,7 @@ function ball(radius: number, x: number, y: number, z: number, height = 1) {
 }
 
 export function stauntonMesh(piece: PieceType, set: string): Surface[] {
+  const regency = set === "Regency";
   const candy = set === "Sugar Pop";
   const faceted = set === "Gold & Obsidian";
   const base: Array<[number, number]> = candy
@@ -289,7 +290,14 @@ export function stauntonMesh(piece: PieceType, set: string): Surface[] {
         surface(ball(candy ? 0.43 : 0.31, 0, 1.33, 0)),
       ];
     case "n": {
-      const profile: Array<[number, number]> = [
+      const carved = faceted || set === "Regency";
+      const profile: Array<[number, number]> = carved ? [
+        [-0.49, 0.4], [-0.36, 0.65], [-0.03, 0.96], [0.02, 1.23],
+        [-0.22, 1.14], [-0.51, 0.99], [-0.75, 1.12], [-0.7, 1.33],
+        [-0.38, 1.62], [-0.29, 1.77], [-0.33, 2.1], [-0.06, 1.93],
+        [0.12, 2.08], [0.18, 1.88], [0.42, 1.72], [0.59, 1.43],
+        [0.68, 1.05], [0.63, 0.72], [0.5, 0.4],
+      ] : [
         [-0.48, 0.4],
         [-0.43, 0.58],
         [-0.25, 0.77],
@@ -313,9 +321,17 @@ export function stauntonMesh(piece: PieceType, set: string): Surface[] {
       ];
       return [
         surface(lathe([[0, 0.45]])),
-        surface(extrusion(profile, 0.39, candy ? 0.12 : 0.085)),
+        surface(extrusion(profile, 0.39, carved ? 0.045 : candy ? 0.12 : 0.085)),
+        ...(carved ? [-1, 1].flatMap(side => [
+          surface(ball(0.082, -0.19, 1.57, side * 0.24), true),
+          surface(ball(0.043, -0.57, 1.23, side * 0.24), true),
+          surface(extrusion([[0.12,1.79],[0.37,1.62],[0.51,1.31],
+            [0.56,0.84],[0.4,1.19],[0.31,1.44]],0.02,0.01)
+            .translate(0,0,side * 0.25), true),
+        ]) : [
         surface(ball(0.056, -0.225, 1.48, 0.255, 0.75), true),
         surface(ball(0.056, -0.225, 1.48, -0.255, 0.75), true),
+        ]),
       ];
     }
     case "b":
@@ -331,7 +347,7 @@ export function stauntonMesh(piece: PieceType, set: string): Surface[] {
         ]),
         surface(ball(0.103, 0, 1.96, 0)),
         surface(
-          new BoxGeometry(0.047, 0.3, 0.04)
+          new BoxGeometry(regency ? 0.085 : 0.047, 0.3, regency ? 0.18 : 0.04)
             .rotateZ(-0.53)
             .translate(0.12, 1.68, 0.32),
           true,
@@ -396,8 +412,8 @@ export function stauntonMesh(piece: PieceType, set: string): Surface[] {
           [0.18, 1.82],
           [0, 1.82],
         ]),
-        surface(new BoxGeometry(0.17, 0.42, 0.16).translate(0, 1.97, 0)),
-        surface(new BoxGeometry(0.49, 0.15, 0.16).translate(0, 1.98, 0)),
+        surface(new BoxGeometry(0.17, 0.42, 0.16).translate(0, 1.97, 0), regency),
+        surface(new BoxGeometry(regency ? 0.61 : 0.49, 0.15, 0.16).translate(0, 1.98, 0), regency),
       ];
   }
 }
