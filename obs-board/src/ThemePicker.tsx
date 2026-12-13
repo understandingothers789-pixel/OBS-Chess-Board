@@ -21,7 +21,7 @@ const looks = [
   {
     name: "Shorts Studio",
     palette: "Broadcast Gray",
-    pieces: "Neo",
+    pieces: "Cburnett",
     finish: "Flat",
   },
   {

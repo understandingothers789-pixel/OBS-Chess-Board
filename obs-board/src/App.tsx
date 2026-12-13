@@ -105,7 +105,7 @@ function timedPuzzle() {
     light: "#f6f6f6",
     dark: "#858585",
     coordinates: false,
-    pieceSet: "Neo",
+    pieceSet: "Cburnett",
     captionLayout: "bands",
   };
   const [start, fork, reply, capture] = p.nodes;

@@ -11,7 +11,8 @@ const evidence = path.resolve(
   process.env.OBS_BOARD_EVIDENCE ?? "test-results/obs-board",
 );
 await mkdir(evidence, { recursive: true });
-const electron = process.env.OBS_BOARD_TEST_ELECTRON === "1";
+const electronPath = process.env.OBS_BOARD_ELECTRON_PATH;
+const electron = !!electronPath || process.env.OBS_BOARD_TEST_ELECTRON === "1";
 const standalone = path.join(source, "obs-chess-board.html");
 const temporary = electron
   ? await mkdtemp(path.join(os.tmpdir(), "obs-board-test-"))
@@ -36,6 +37,7 @@ if (shell)
   );
 const desktop = shell
   ? await _electron.launch({
+      executablePath: electronPath,
       args: [
         shell,
         ...(process.platform === "linux" ? ["--no-sandbox"] : []),
@@ -130,11 +132,11 @@ try {
 
   await expect(board.locator('[data-piece="h5"]')).toHaveAttribute(
     "data-piece-set",
-    "Neo",
+    "Cburnett",
   );
   await expect(board.locator('[data-piece="h5"] img')).toHaveAttribute(
     "src",
-    /^data:image\/png/,
+    /^data:image\/svg\+xml/,
   );
   const size = await board.boundingBox();
   assert(size && size.width >= 450 && size.height === size.width);
@@ -500,7 +502,7 @@ try {
 
   await button("Appearance").click();
   await expect(page.getByLabel("Piece set", { exact: true })).toHaveValue(
-    "Neo",
+    "Cburnett",
   );
   await page.getByLabel("Piece set", { exact: true }).selectOption("Cburnett");
   await page
@@ -609,12 +611,12 @@ try {
   });
   assert((await sidebar.boundingBox()).x < (await board.boundingBox()).x);
   await button("Appearance").click();
-  await page.getByLabel("Piece set", { exact: true }).selectOption("Neo");
+  await page.getByLabel("Piece set", { exact: true }).selectOption("Cburnett");
   await button("Close").click();
   await moveOne.getByRole("button", { name: "e4", exact: true }).click();
   await expect(reopened.locator('[data-piece="e4"]')).toHaveAttribute(
     "data-piece-set",
-    "Neo",
+    "Cburnett",
   );
   await expect(reopened.locator('[data-piece="b8"]')).toHaveAttribute(
     "data-piece-set",
@@ -655,7 +657,7 @@ try {
   await expect(page.locator(".notice")).toHaveText("Project opened.");
   await expect(board.locator('[data-piece="e4"]')).toHaveAttribute(
     "data-piece-set",
-    "Neo",
+    "Cburnett",
   );
   await expect(board.locator('[data-piece="b8"]')).toHaveAttribute(
     "data-piece-set",
@@ -1059,7 +1061,7 @@ try {
   await button("Next position").click();
   await expect(captureBoard.locator('[data-piece="f3"]')).toHaveAttribute(
     "data-piece-set",
-    "Neo",
+    "Cburnett",
   );
   await button("Record range").click();
   await expect(page.getByLabel("Range runtime")).toBeVisible();
@@ -1850,7 +1852,7 @@ try {
   await expect(reopened.getByText("Queen wins the file")).toBeVisible();
 
   await position("1. e4 e5 *");
-  await setArtwork("Neo", "Merida");
+  await setArtwork("Cburnett", "Merida");
   await button("Appearance").click();
   await page
     .getByText("Site references · Take Take Take and Chess24", { exact: true })
@@ -2001,7 +2003,7 @@ try {
     "Custom",
   );
   await expect(
-    page.getByText("Neo artwork fills any missing pieces in the local pack."),
+    page.getByText("Cburnett artwork fills any missing pieces in the local pack."),
   ).toBeVisible();
   await button("Close").click();
   await setArtwork("Staunton 3D");
@@ -2243,6 +2245,49 @@ try {
   await expect(
     page.getByText("Depth rendering is unavailable.", { exact: false }),
   ).toBeVisible();
+  await button("Close").click();
+
+  const legacyFile = path.join(source, "fixtures/pre-shorts-fork.obsboard.json");
+  const legacy = JSON.parse(await readFile(legacyFile, "utf8"));
+  await page.getByLabel("Open board project file").setInputFiles(legacyFile);
+  await expect(page.locator(".notice")).toHaveText("Project opened.");
+  await expect(captureBoard).toHaveAttribute("data-fen", legacy.nodes[1].fen);
+  const customKnight = legacy.assets.find(
+    (asset) => asset.id === legacy.customPieces.wN,
+  );
+  await expect(captureBoard.locator('[data-piece="f6"] img')).toHaveAttribute(
+    "src",
+    customKnight.data,
+  );
+  const legacyQueen = captureBoard.locator('[data-piece="e8"]');
+  await expect(legacyQueen).toHaveAttribute("data-piece-set", "Neo");
+  await expect(legacyQueen.locator("img")).toHaveAttribute(
+    "src",
+    /^data:image\/svg\+xml/,
+  );
+  await page.evaluate(() => window.obsChessBoard.renderAt(90));
+  await expect(captureBoard.locator('[data-mark="arrow"]')).toHaveCount(1);
+  await expect(captureStage.locator('[data-caption-slot="top"]')).toHaveText(
+    "Find the fork",
+  );
+  await expect(captureStage.locator('[data-caption-slot="bottom"]')).toHaveText(
+    "Two targets, one move",
+  );
+  await expect(
+    captureBoard.locator('[data-overlay-mode="replace"][data-overlay-square="h5"]'),
+  ).toBeVisible();
+  await expect(captureBoard.locator('[data-piece="h5"]')).toHaveCSS("opacity", "0");
+
+  const resavedFile = await download("Save project", "resaved-legacy.obsboard.json");
+  const resaved = JSON.parse(await readFile(resavedFile, "utf8"));
+  assert.deepEqual(resaved.customPieces, legacy.customPieces);
+  assert.deepEqual(resaved.assets, legacy.assets);
+  assert.deepEqual(resaved.nodes[1].marks, legacy.nodes[1].marks);
+  assert.deepEqual(resaved.nodes[1].captions, legacy.nodes[1].captions);
+  assert.deepEqual(resaved.nodes[1].overlays, legacy.nodes[1].overlays);
+  assert.equal(resaved.style.blackPieceSet, "Neo");
+  await page.getByLabel("Open board project file").setInputFiles(resavedFile);
+  await expect(page.locator(".notice")).toHaveText("Project opened.");
 
   assert.deepEqual(network, []);
   assert.deepEqual(errors, []);

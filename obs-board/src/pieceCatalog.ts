@@ -8,11 +8,9 @@ type ArtworkCredit = { site: string; credit: string; source?: string };
 
 export const artworkCredit: Record<PieceSet, ArtworkCredit> = {
   Neo: {
-    site: "Chess.com",
-    credit:
-      "Chess.com Neo artwork. Source link opens the copy used by this project.",
-    source:
-      "https://github.com/GiorgioMegrelli/chess.com-boards-and-pieces/tree/master/pieces/neo",
+    site: "Legacy projects",
+    credit: "Uses Cburnett artwork by Colin M. L. Burnett · GPL-2.0-or-later",
+    source: lichess + "cburnett",
   },
   Cburnett: {
     site: "Lichess",

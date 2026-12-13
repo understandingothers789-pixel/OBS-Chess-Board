@@ -21,7 +21,7 @@ import {
 } from "./model";
 
 const comparisons = [
-  ["2D", "Neo"],
+  ["2D", "Cburnett"],
   ["2.5D", "Tactics Rim"],
   ["3D", "Staunton 3D"],
 ] as const;
@@ -189,7 +189,7 @@ export function PieceArtPicker({
       {[style.pieceSet, black].includes("Custom") &&
         Object.keys(project.customPieces).length < 12 && (
           <p role="status" className="notice">
-            Neo artwork fills any missing pieces in the local pack.
+            Cburnett artwork fills any missing pieces in the local pack.
           </p>
         )}
       <div className="artwork-controls">

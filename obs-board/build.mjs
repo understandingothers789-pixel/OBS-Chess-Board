@@ -6,26 +6,22 @@ import { pixelArtwork } from "./pixel-artwork.mjs";
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(directory);
 const artwork = { "Pixel Blitz": pixelArtwork() };
-for (const [name, folder, extension] of [
-  ["Neo", "neo", ".png"],
-  ["Cburnett", "cburnett", ".svg"],
-  ["Merida", "merida", ".svg"],
-  ["Chessnut", "chessnut", ".svg"],
-  ["Fantasy", "fantasy", ".svg"],
-  ["RhosGFX", "rhosgfx", ".svg"],
-  ["Spatial", "spatial", ".svg"],
-  ["Firi", "firi", ".svg"],
-  ["Kiwen Suwi", "kiwen-suwi", ".svg"],
+for (const [name, folder] of [
+  ["Cburnett", "cburnett"],
+  ["Merida", "merida"],
+  ["Chessnut", "chessnut"],
+  ["Fantasy", "fantasy"],
+  ["RhosGFX", "rhosgfx"],
+  ["Spatial", "spatial"],
+  ["Firi", "firi"],
+  ["Kiwen Suwi", "kiwen-suwi"],
 ]) {
   const source = path.join(root, "public/pieces", folder);
   artwork[name] = {};
-  for (const file of await readdir(source)) {
-    if (!/^[wb][KQRBNP]\.(svg|png)$/.test(file) || !file.endsWith(extension))
-      continue;
-    artwork[name][path.basename(file, extension)] =
-      (extension === ".png"
-        ? "data:image/png;base64,"
-        : "data:image/svg+xml;base64,") +
+  for (const file of (await readdir(source)).sort()) {
+    if (!/^[wb][KQRBNP]\.svg$/.test(file)) continue;
+    artwork[name][path.basename(file, ".svg")] =
+      "data:image/svg+xml;base64," +
       (await readFile(path.join(source, file))).toString("base64");
   }
   if (Object.keys(artwork[name]).length !== 12)
@@ -71,8 +67,7 @@ const { outputFiles } = await build({
 });
 const style = await readFile(path.join(directory, "src/styles.css"), "utf8");
 const noticePaths = [
-  "docs/licenses/CBURNETT-NOTICE.txt",
-  "docs/licenses/NIBBLER-PIECES-NOTICE.txt",
+  "LICENSE",
   "docs/licenses/CBURNETT-GPL-2.0-or-later.txt",
   "docs/licenses/MERIDA-GPL-2.0-or-later.txt",
   "docs/licenses/CHESSNUT-APACHE-2.0.txt",
@@ -81,14 +76,17 @@ const noticePaths = [
   "docs/THIRD_PARTY.md",
   "obs-board/NEO-ARTWORK-NOTICE.txt",
   "obs-board/PIECE-ARTWORK-NOTICE.txt",
+  "node_modules/chess.js/LICENSE",
+  "node_modules/lucide-react/LICENSE",
   "node_modules/react/LICENSE",
   "node_modules/react-dom/LICENSE",
+  "node_modules/scheduler/LICENSE",
   "node_modules/three/LICENSE",
   "node_modules/zod/LICENSE",
 ];
 const notices = (
   await Promise.all(
-    noticePaths.map((file) => readFile(path.join(root, file), "utf8")),
+    noticePaths.map(async (file) => `${file}\n${await readFile(path.join(root, file), "utf8")}`),
   )
 ).join("\n\n");
 const html = `<!doctype html>
@@ -103,13 +101,10 @@ const html = `<!doctype html>
 <body>
 <div id="app"></div>
 <script>${outputFiles[0].text.replace(/<\/script/gi, "<\\/script")}</script>
-<!--
-${notices.replace(/--/g, "—").replace(/[ \t]+$/gm, "")}
--->
+<template id="license-notices"><pre>${notices.replace(/&/g, "&amp;").replace(/</g, "&lt;")}</pre></template>
 </body>
 </html>
 `;
 const output = path.join(directory, "obs-chess-board.html");
-const content = html.replace(/^[ \t]+$/gm, "");
-await writeFile(output, content);
-console.log(`Built ${output} (${Buffer.byteLength(content)} bytes)`);
+await writeFile(output, html);
+console.log(`Built ${output} (${Buffer.byteLength(html)} bytes)`);

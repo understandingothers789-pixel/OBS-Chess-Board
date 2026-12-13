@@ -1,5 +1,4 @@
 import type { Project, Style } from "./model";
-import { isDepthSet } from "./depthPieces";
 
 declare const BUILTIN_PIECES: Record<string, Record<string, string>>;
 
@@ -17,11 +16,11 @@ export function pieceImage(project: Project, key: string, set: PieceSet) {
     const asset = project.assets.find((item) => item.id === assetId);
     if (asset) return asset.data;
   }
-  if (isDepthSet(set))
-    return BUILTIN_PIECES[set === "Tactics Rim" ? "Neo" : "Cburnett"][key];
-  return (BUILTIN_PIECES[set] ?? BUILTIN_PIECES.Neo)[key];
+  return (BUILTIN_PIECES[set] ?? BUILTIN_PIECES.Cburnett)[key];
 }
 
 export function pieceSetLabel(set: PieceSet) {
-  return set === "Custom" ? "Local piece pack" : set;
+  if (set === "Custom") return "Local piece pack";
+  if (set === "Neo") return "Neo (legacy fallback)";
+  return set;
 }

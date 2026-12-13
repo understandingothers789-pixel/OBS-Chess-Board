@@ -303,7 +303,7 @@ export const defaultStyle: Style = {
   dark: palettes.Green[1],
   orientation: "white",
   coordinates: true,
-  pieceSet: "Neo",
+  pieceSet: "Cburnett",
 };
 
 export function newMotion(preset: Motion["preset"] = "Slide"): Motion {
