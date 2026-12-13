@@ -45,6 +45,20 @@ const looks = [
 
 const creatorLooks = [
   {
+    name: "Jade Vault",
+    caption: "Faceted gold and obsidian · 3D",
+    palette: "Jade",
+    pieces: "Gold & Obsidian",
+    finish: "Beveled",
+  },
+  {
+    name: "Candy Club",
+    caption: "Vanilla and blueberry · 3D",
+    palette: "Peach Soda",
+    pieces: "Sugar Pop",
+    finish: "Pillow",
+  },
+  {
     name: "Pixel Arena",
     caption: "Mint and berry pixel pieces",
     palette: "Arcade Violet",
@@ -87,9 +101,12 @@ export function ThemePicker({
     const [light, dark] = palettes[palette];
     return style.light === light && style.dark === dark;
   };
+  const paired = (pieces: Style["pieceSet"]) =>
+    pieces === "Gold & Obsidian" || pieces === "Sugar Pop";
   const matches = ({ palette, pieces, finish }: Look) =>
     isPalette(palette) &&
     style.pieceSet === pieces &&
+    (!paired(pieces) || !style.blackPieceSet || style.blackPieceSet === pieces) &&
     (style.boardFinish ?? "Flat") === finish;
   const apply = ({ palette, pieces, finish }: Look) => {
     const [light, dark] = palettes[palette];
@@ -98,6 +115,7 @@ export function ThemePicker({
         light,
         dark,
         pieceSet: pieces,
+        ...(paired(pieces) ? { blackPieceSet: undefined } : {}),
         boardFinish: finish,
       }),
     );

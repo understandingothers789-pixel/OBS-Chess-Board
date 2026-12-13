@@ -235,11 +235,12 @@ const stem: Array<[number, number]> = [
   [0.29, 1.26],
 ];
 
-function lathe(profile: Array<[number, number]>, y = 0, z = 0) {
+function turnedBody(profile: Array<[number, number]>, faceted: boolean) {
   return new LatheGeometry(
     profile.map(([radius, height]) => new Vector2(radius, height)),
-    24,
-  ).translate(0, y, z);
+    faceted ? 10 : 24,
+  );
+
 }
 function ball(radius: number, x: number, y: number, z: number, height = 1) {
   return new SphereGeometry(radius, 16, 9)
@@ -247,15 +248,34 @@ function ball(radius: number, x: number, y: number, z: number, height = 1) {
     .translate(x, y, z);
 }
 
-export function stauntonMesh(piece: PieceType): Surface[] {
+export function stauntonMesh(piece: PieceType, set: string): Surface[] {
+  const candy = set === "Sugar Pop";
+  const faceted = set === "Gold & Obsidian";
+  const base: Array<[number, number]> = candy
+    ? [[0, 0.06], [0.55, 0.06], [0.68, 0.12], [0.72, 0.24],
+       [0.68, 0.36], [0.56, 0.44], [0.43, 0.45]]
+    : faceted
+      ? [[0, 0.06], [0.71, 0.06], [0.71, 0.22], [0.49, 0.45]]
+      : plinth;
+  function lathe(profile: Array<[number, number]>) {
+    const body = turnedBody([...base, ...profile], faceted);
+    if (!faceted) return body;
+    const cut = body.toNonIndexed();
+    cut.computeVertexNormals();
+    return cut;
+  }
+  const neck: Array<[number, number]> = candy
+    ? [[0.36, 0.61], [0.32, 0.86], [0.46, 1.1], [0.45, 1.2], [0.29, 1.26]]
+    : faceted
+      ? [[0.2, 0.89], [0.47, 1.18], [0.29, 1.26]]
+      : stem;
   const turned = (upper: Array<[number, number]>) =>
-    surface(lathe([...plinth, ...stem, ...upper]));
+    surface(lathe([...neck, ...upper]));
   switch (piece) {
     case "p":
       return [
         surface(
           lathe([
-            ...plinth,
             [0.36, 0.52],
             [0.26, 0.63],
             [0.18, 0.84],
@@ -266,7 +286,7 @@ export function stauntonMesh(piece: PieceType): Surface[] {
             [0, 1.08],
           ]),
         ),
-        surface(ball(0.31, 0, 1.33, 0)),
+        surface(ball(candy ? 0.43 : 0.31, 0, 1.33, 0)),
       ];
     case "n": {
       const profile: Array<[number, number]> = [
@@ -292,8 +312,8 @@ export function stauntonMesh(piece: PieceType): Surface[] {
         [0.39, 0.4],
       ];
       return [
-        surface(lathe([...plinth, [0, 0.45]])),
-        surface(extrusion(profile, 0.39, 0.085)),
+        surface(lathe([[0, 0.45]])),
+        surface(extrusion(profile, 0.39, candy ? 0.12 : 0.085)),
         surface(ball(0.056, -0.225, 1.48, 0.255, 0.75), true),
         surface(ball(0.056, -0.225, 1.48, -0.255, 0.75), true),
       ];
@@ -320,7 +340,6 @@ export function stauntonMesh(piece: PieceType): Surface[] {
     case "r": {
       const tower = surface(
         lathe([
-          ...plinth,
           [0.4, 0.52],
           [0.37, 1.28],
           [0.49, 1.36],

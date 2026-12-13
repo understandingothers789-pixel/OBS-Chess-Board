@@ -1,5 +1,7 @@
 # OBS Chess Board
 
+**[Download the 3D sets build](https://github.com/understandingothers789-pixel/OBS-Chess-Board/raw/refs/heads/main/downloads/obs-chess-board.html)** with Jade Vault and Candy Club.
+
 **[Download OBS Chess Board v1.0.0](https://github.com/understandingothers789-pixel/OBS-Chess-Board/releases/download/v1.0.0/obs-chess-board.html)**
 
 Save the HTML file and open it in a current Chrome or Edge window. The board runs offline from the file.
@@ -38,9 +40,11 @@ After you paste a PGN, click any move in the numbered White and Black columns. T
 
 ### Board appearance and drawing
 
-**Appearance** includes square palettes, three finishes, custom colors, and ready-made board looks. In **Piece library**, filter by source and pick **White**, **Black**, or **Both** before choosing an artwork card. Open **Full set and credits** to inspect all twelve pieces, see the artist, and follow the source link. The Lichess sets include Cburnett, Merida, Chessnut, Fantasy, RhosGFX, Spatial, and Kiwen Suwi. Firi comes from PyChess Variants. New PGNs keep your current appearance. [Artwork credits](obs-board/PIECE-ARTWORK-NOTICE.txt)
+**Appearance** includes square palettes, five finishes, custom colors, and ready-made board looks. In **Piece library**, filter by source and pick **White**, **Black**, or **Both** before choosing an artwork card. Open **Full set and credits** to inspect all twelve pieces, see the artist, and follow the source link. The Lichess sets include Cburnett, Merida, Chessnut, Fantasy, RhosGFX, Spatial, and Kiwen Suwi. Firi comes from PyChess Variants. New PGNs keep your current appearance. [Artwork credits](obs-board/PIECE-ARTWORK-NOTICE.txt)
 
 Projects saved with Chess.com’s Neo setting open with Cburnett artwork. The release uses Cburnett as the default and as the fallback for missing local assets or unavailable depth rendering. Embedded custom artwork stays with the project. [Neo provenance and compatibility](obs-board/NEO-ARTWORK-NOTICE.txt)
+
+In **Appearance → Creator looks**, select **Jade Vault** for faceted gold and obsidian pieces on beveled jade squares or **Candy Club** for rounded vanilla and blueberry pieces on raised peach and coral tiles. Both 3D looks set the board and both sides at once. You can then customize either side in **Piece library**.
 
 Under **Creator looks**, **Pixel Arena** pairs original mint-and-berry pixel pieces with a violet board. **Pocket Board** pairs neverRare’s minimalist Kiwen Suwi artwork with a peach board. **Neon Tactics** pairs a slate board with the icy blue and copper **Ice & Ember** finish on the original 3D Staunton pieces. Each piece set and palette can also be chosen separately. The Lichess catalog includes a pixel-art set and Kiwen Suwi. [Lichess Pixel set](https://github.com/lichess-org/lila/tree/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/public/piece/pixel) · [Kiwen Suwi source](https://github.com/neverRare/kiwen-suwi/tree/7e8f3e473f43474baeebed01e76f054cb06c0100)
 
@@ -143,4 +147,4 @@ If another editor tab saves a newer draft, the older tab shows a draft conflict.
 
 When you choose project files in quick succession, the newest selection takes precedence. Changing the duration of an earlier move preserves the frame of your paused preview as the move shifts on the timeline.
 
-The three depth sets are original meshes bundled in the HTML. The shared Canvas renderer uses depth testing and caches orthographic poses. It runs offline without WebGL. If Canvas depth rendering is unavailable, the editor shows a message and both windows use their flat fallback artwork.
+The depth sets are original meshes bundled in the HTML. The shared Canvas renderer uses depth testing and caches orthographic poses. It runs offline without WebGL. If Canvas depth rendering is unavailable, the editor shows a message and both windows use their flat fallback artwork.

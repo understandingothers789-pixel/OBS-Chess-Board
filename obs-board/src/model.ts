@@ -28,6 +28,8 @@ export const palettes = {
   "Archive Walnut": ["#b79577", "#694939"],
   "Arcade Violet": ["#c8bbec", "#645494"],
   "Peach Milk": ["#f9ead8", "#d88f8d"],
+  "Jade": ["#abd4be", "#39776e"],
+  "Peach Soda": ["#ffe0bd", "#ea887e"],
   "Neon Slate": ["#b6cddc", "#405b72"],
 } as const;
 export const markColors = {
@@ -176,7 +178,7 @@ const motionSchema = z.object({
   accentColor: color.optional(),
   accentSpread: z.number().min(0.5).max(2).optional(),
 });
-export const fullDepthSets = ["Staunton 3D", "Ice & Ember"] as const;
+export const fullDepthSets = ["Staunton 3D", "Ice & Ember", "Gold & Obsidian", "Sugar Pop"] as const;
 export const depthSets = [
   "Studio Ink",
   "Tactics Rim",
@@ -198,7 +200,7 @@ export const pieceSets = [
   "Custom",
 ] as const;
 const pieceSet = z.enum(pieceSets);
-export const boardFinishes = ["Flat", "Satin", "Woodgrain"] as const;
+export const boardFinishes = ["Flat", "Satin", "Woodgrain", "Beveled", "Pillow"] as const;
 
 export const styleSchema = z.object({
   light: color,

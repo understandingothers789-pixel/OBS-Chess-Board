@@ -2012,8 +2012,22 @@ try {
   await reopened.setViewportSize({ width: 384, height: 384 });
   await button("Appearance").click();
   const creatorLooks = page.getByRole("region", { name: "Creator looks" });
-  await expect(creatorLooks.locator('canvas[data-depth="3d"]')).toHaveCount(2);
+  await expect(creatorLooks.locator('canvas[data-depth="3d"]')).toHaveCount(6);
   const newLooks = [
+    {
+      label: "Jade Vault",
+      set: "Gold & Obsidian",
+      light: "#abd4be",
+      finish: "Beveled",
+      screenshot: "creator-jade.png",
+    },
+    {
+      label: "Candy Club",
+      set: "Sugar Pop",
+      light: "#ffe0bd",
+      finish: "Pillow",
+      screenshot: "creator-candy.png",
+    },
     {
       label: "Pixel Arena",
       set: "Pixel Blitz",
@@ -2033,6 +2047,7 @@ try {
       screenshot: "creator-neon.png",
     },
   ];
+  await page.getByLabel("Black piece set", { exact: true }).selectOption("Merida");
   for (const look of newLooks) {
     await creatorLooks
       .getByRole("button", { name: new RegExp(look.label) })
@@ -2040,7 +2055,9 @@ try {
     await expect(page.getByLabel("Light squares")).toHaveValue(look.light);
     const pieces = captureBoard.locator(`[data-piece-set="${look.set}"]`);
     await expect(pieces).toHaveCount(32);
-    if (look.set === "Ice & Ember") {
+    if (look.finish)
+      await expect(captureBoard).toHaveAttribute("data-board-finish", look.finish);
+    if (look.finish || look.set === "Ice & Ember") {
       await expect(pieces.locator('canvas[data-depth="3d"]')).toHaveCount(32);
       assert.notEqual(await readCanvas(depthBoard("b1")), standardGlaze);
       await expect(

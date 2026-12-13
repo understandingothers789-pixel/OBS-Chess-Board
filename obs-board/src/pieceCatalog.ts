@@ -71,6 +71,14 @@ export const artworkCredit: Record<PieceSet, ArtworkCredit> = {
     site: "OBS Chess Board",
     credit: "Original OBS Chess Board sculpted Staunton meshes.",
   },
+  "Gold & Obsidian": {
+    site: "OBS Chess Board",
+    credit: "Original faceted Staunton pieces with gilt base rings.",
+  },
+  "Sugar Pop": {
+    site: "OBS Chess Board",
+    credit: "Original rounded Staunton pieces with candy lacquer.",
+  },
   "Ice & Ember": {
     site: "OBS Chess Board",
     credit: "Original glazes on the OBS Chess Board Staunton meshes.",

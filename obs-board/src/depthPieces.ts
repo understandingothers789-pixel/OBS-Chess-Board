@@ -48,11 +48,11 @@ export function depthFrame(
     return cached;
   }
   const type = key[1].toLowerCase() as PieceType;
-  const geometryKey = (full ? "staunton" : set) + type;
+  const geometryKey = (set === "Ice & Ember" ? "Staunton 3D" : set) + type;
   let model = geometry.get(geometryKey);
   if (!model) {
     model = full
-      ? stauntonMesh(type)
+      ? stauntonMesh(type, set)
       : illustratedMesh(type, set === "Tactics Rim");
     geometry.set(geometryKey, model);
   }
@@ -64,8 +64,15 @@ export function depthFrame(
     spriteSize * spriteSize,
   )).fill(-Infinity);
   const bold = set === "Tactics Rim";
-  const glazed = set === "Ice & Ember";
-  const color = glazed
+  const gold = set === "Gold & Obsidian";
+  const candy = set === "Sugar Pop";
+  const glazed = set === "Ice & Ember" || candy || gold;
+  const white = key[0] === "w";
+  const color = gold
+    ? white ? [255, 198, 83] : [36, 43, 60]
+    : candy
+    ? white ? [255, 252, 226] : [86, 56, 183]
+    : glazed
     ? key[0] === "w"
       ? [155, 223, 252]
       : [132, 57, 37]
@@ -87,6 +94,7 @@ export function depthFrame(
       color,
       bold,
       glazed,
+      gold,
     );
   if (bold || glazed) {
     // A one-pixel keyline keeps the rim legible on both board colors.
@@ -100,6 +108,12 @@ export function depthFrame(
           depth[i + spriteSize] !== -Infinity)
       )
         continue;
+      if (white && (gold || candy)) {
+        rgba[i * 4] = 76;
+        rgba[i * 4 + 1] = gold ? 48 : 32;
+        rgba[i * 4 + 2] = gold ? 15 : 87;
+        continue;
+      }
       rgba[i * 4] *= 0.55;
       rgba[i * 4 + 1] *= 0.62;
       rgba[i * 4 + 2] *= 0.7;
@@ -120,6 +134,7 @@ function rasterize(
   [red, green, blue]: number[],
   bold: boolean,
   glazed: boolean,
+  gold: boolean,
 ) {
   const { positions, normals, indices, bands } = mesh;
   const cy = Math.cos(yaw),
@@ -188,6 +203,10 @@ function rasterize(
       bz = projected[b * 3 + 2],
       cz = projected[c * 3 + 2];
     const tone = bands?.[face / 3] ? (bold ? 0.79 : 0.84) : 1;
+    // The lower facets form a continuous metal foot around the plinth.
+    const gilt = gold && Math.max(
+      positions[a * 3 + 1], positions[b * 3 + 1], positions[c * 3 + 1],
+    ) <= 0.23;
     const stepU = (cy - ay) / area;
     const stepV = (by - ay) / area;
     for (let y = top; y <= bottom; y++) {
@@ -206,9 +225,9 @@ function rasterize(
         depth[i] = z;
         const shade = (w * light[a] + u * light[b] + v * light[c]) * tone;
         const bounce = 8 + 13 * shade;
-        rgba[i * 4] = red * shade + bounce;
-        rgba[i * 4 + 1] = green * shade + bounce;
-        rgba[i * 4 + 2] = blue * shade + bounce;
+        rgba[i * 4] = (gilt ? 255 : red) * shade + bounce;
+        rgba[i * 4 + 1] = (gilt ? 174 : green) * shade + bounce;
+        rgba[i * 4 + 2] = (gilt ? 46 : blue) * shade + bounce;
         rgba[i * 4 + 3] = 255;
       }
     }
