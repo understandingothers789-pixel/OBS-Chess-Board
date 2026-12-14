@@ -55,6 +55,10 @@ export const artworkCredit: Record<PieceSet, ArtworkCredit> = {
     source:
       "https://github.com/neverRare/kiwen-suwi/tree/7e8f3e473f43474baeebed01e76f054cb06c0100",
   },
+  Glass: {
+    site: "OBS Chess Board",
+    credit: "Vector redraw based on supplied screenshots of Chess.com’s Glass theme.",
+  },
   "Laurel Court": {
     site: "OBS Chess Board",
     credit: "Original ivory and evergreen heraldic illustrations.",

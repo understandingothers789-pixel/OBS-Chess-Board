@@ -45,6 +45,20 @@ const looks = [
 
 const creatorLooks = [
   {
+    name: "Glass Green",
+    caption: "Frosted pieces on green",
+    palette: "Green",
+    pieces: "Glass",
+    finish: "Flat",
+  },
+  {
+    name: "Glass Wood",
+    caption: "Frosted pieces on warm tan",
+    palette: "Wood",
+    pieces: "Glass",
+    finish: "Satin",
+  },
+  {
     name: "Laurel Court",
     caption: "Ivory and evergreen on sandstone",
     palette: "Sandstone",
@@ -116,7 +130,7 @@ export function ThemePicker({
     return style.light === light && style.dark === dark;
   };
   const paired = (pieces: Style["pieceSet"]) =>
-    pieces === "Gold & Obsidian" || pieces === "Sugar Pop" || pieces === "Regency" || pieces === "Laurel Court";
+    pieces === "Gold & Obsidian" || pieces === "Sugar Pop" || pieces === "Regency" || pieces === "Laurel Court" || pieces === "Glass";
   const matches = ({ palette, pieces, finish }: Look) =>
     isPalette(palette) &&
     style.pieceSet === pieces &&

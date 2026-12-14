@@ -39,3 +39,6 @@ https://github.com/lichess-org/lila/blob/63b61af64fcb1e58e0f35c0c742b242ed22d58f
 
 The sample fork GIF, reaction stickers, Pixel Blitz, Laurel Court, and the depth meshes are
 original OBS Chess Board artwork distributed under the project license.
+
+Glass uses vector illustrations redrawn from user-supplied screenshots of the
+Chess.com Glass theme. The original artwork belongs to its respective owners.

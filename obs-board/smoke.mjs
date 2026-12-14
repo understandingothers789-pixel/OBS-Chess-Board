@@ -2023,6 +2023,18 @@ try {
   await expect(creatorLooks.locator('canvas[data-depth="3d"]')).toHaveCount(8);
   const newLooks = [
     {
+      label: "Glass Green",
+      set: "Glass",
+      light: "#eeeed2",
+      screenshot: "glass-green.png",
+    },
+    {
+      label: "Glass Wood",
+      set: "Glass",
+      light: "#f0d9b5",
+      screenshot: "glass-wood.png",
+    },
+    {
       label: "Laurel Court",
       set: "Laurel Court",
       light: "#ead3b3",

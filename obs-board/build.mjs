@@ -2,11 +2,12 @@ import { build } from "esbuild";
 import { readFile, writeFile, readdir } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { glassArtwork } from "./glass-artwork.mjs";
 import { laurelArtwork } from "./laurel-artwork.mjs";
 import { pixelArtwork } from "./pixel-artwork.mjs";
 const directory = path.dirname(fileURLToPath(import.meta.url));
 const root = path.dirname(directory);
-const artwork = { "Laurel Court": laurelArtwork(), "Pixel Blitz": pixelArtwork() };
+const artwork = { Glass: glassArtwork(), "Laurel Court": laurelArtwork(), "Pixel Blitz": pixelArtwork() };
 for (const [name, folder] of [
   ["Cburnett", "cburnett"],
   ["Merida", "merida"],

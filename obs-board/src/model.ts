@@ -198,6 +198,7 @@ export const pieceSets = [
   "Spatial",
   "Firi",
   "Kiwen Suwi",
+  "Glass",
   "Laurel Court",
   "Pixel Blitz",
   ...depthSets,
