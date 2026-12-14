@@ -55,6 +55,10 @@ export const artworkCredit: Record<PieceSet, ArtworkCredit> = {
     source:
       "https://github.com/neverRare/kiwen-suwi/tree/7e8f3e473f43474baeebed01e76f054cb06c0100",
   },
+  "Laurel Court": {
+    site: "OBS Chess Board",
+    credit: "Original ivory and evergreen heraldic illustrations.",
+  },
   "Pixel Blitz": {
     site: "OBS Chess Board",
     credit: "Original OBS Chess Board pixel artwork.",

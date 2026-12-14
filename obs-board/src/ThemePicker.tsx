@@ -45,6 +45,13 @@ const looks = [
 
 const creatorLooks = [
   {
+    name: "Laurel Court",
+    caption: "Ivory and evergreen on sandstone",
+    palette: "Sandstone",
+    pieces: "Laurel Court",
+    finish: "Satin",
+  },
+  {
     name: "Moss Terrace",
     caption: "Angled board · ivory and midnight",
     palette: "Moss Stone",
@@ -109,7 +116,7 @@ export function ThemePicker({
     return style.light === light && style.dark === dark;
   };
   const paired = (pieces: Style["pieceSet"]) =>
-    pieces === "Gold & Obsidian" || pieces === "Sugar Pop" || pieces === "Regency";
+    pieces === "Gold & Obsidian" || pieces === "Sugar Pop" || pieces === "Regency" || pieces === "Laurel Court";
   const matches = ({ palette, pieces, finish }: Look) =>
     isPalette(palette) &&
     style.pieceSet === pieces &&

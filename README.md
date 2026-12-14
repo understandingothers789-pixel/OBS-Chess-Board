@@ -1,6 +1,6 @@
 # OBS Chess Board
 
-**[Download OBS Chess Board with Moss Terrace, Jade Vault and Candy Club](https://github.com/understandingothers789-pixel/OBS-Chess-Board/raw/refs/heads/main/downloads/OBS-Chess-Board.zip)**
+**[Download OBS Chess Board with Laurel Court, Moss Terrace, Jade Vault and Candy Club](https://github.com/understandingothers789-pixel/OBS-Chess-Board/raw/refs/heads/main/downloads/OBS-Chess-Board.zip)**
 
 Save the ZIP file, extract it, and double-click `obs-chess-board.html` inside to open the board in Chrome or Edge. The board runs offline.
 
@@ -44,6 +44,8 @@ After you paste a PGN, click any move in the numbered White and Black columns. T
 **Appearance** includes square palettes, six finishes, custom colors, and ready-made board looks. In **Piece library**, filter by source and pick **White**, **Black**, or **Both** before choosing an artwork card. Open **Full set and credits** to inspect all twelve pieces, see the artist, and follow the source link. The Lichess sets include Cburnett, Merida, Chessnut, Fantasy, RhosGFX, Spatial, and Kiwen Suwi. Firi comes from PyChess Variants. New PGNs keep your current appearance. [Artwork credits](obs-board/PIECE-ARTWORK-NOTICE.txt)
 
 Projects saved with Chess.com’s Neo setting open with Cburnett artwork. The release uses Cburnett as the default and as the fallback for missing local assets or unavailable depth rendering. Embedded custom artwork stays with the project. [Neo provenance and compatibility](obs-board/NEO-ARTWORK-NOTICE.txt)
+
+Choose **Appearance → Creator looks → Laurel Court** for ivory and evergreen pieces with gold detailing on sandstone squares. To use the pieces on your current board, choose **Laurel Court** in **Piece library**.
 
 Choose **Appearance → Creator looks → Moss Terrace** for a 43° view with ivory and midnight pieces on a muted green board. The **Terrace** board finish applies the same angle to other artwork. Select **Flat** to return to a top-down view. Moss Terrace and Jade Vault share the new carved knight profile.
 

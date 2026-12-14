@@ -37,5 +37,5 @@ See docs/licenses/FIRI-CC-BY-4.0.txt for the full CC BY 4.0 license text.
 Upstream artwork credits and licenses:
 https://github.com/lichess-org/lila/blob/63b61af64fcb1e58e0f35c0c742b242ed22d58f3/COPYING.md
 
-The sample fork GIF, reaction stickers, Pixel Blitz, and the depth meshes are
+The sample fork GIF, reaction stickers, Pixel Blitz, Laurel Court, and the depth meshes are
 original OBS Chess Board artwork distributed under the project license.
