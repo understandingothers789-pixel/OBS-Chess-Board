@@ -45,7 +45,7 @@ After you paste a PGN, click any move in the numbered White and Black columns. T
 
 Projects saved with Chess.com’s Neo setting open with Cburnett artwork. The release uses Cburnett as the default and as the fallback for missing local assets or unavailable depth rendering. Embedded custom artwork stays with the project. [Neo provenance and compatibility](obs-board/NEO-ARTWORK-NOTICE.txt)
 
-Choose **Appearance → Creator looks → Glass Green** or **Glass Wood** to apply the translucent Glass pieces to both sides. To keep your own square colors, select **Glass** in **Piece library**.
+Choose **Appearance → Creator looks → Glass Green** or **Glass Wood** to apply the translucent Glass pieces to both sides. To keep your own square colors, select **Glass** in **Piece library**. [Preview Glass Wood after 1.e4 from Black’s side](docs/glass-wood.png).
 
 Choose **Appearance → Creator looks → Laurel Court** for ivory and evergreen pieces with gold detailing on sandstone squares. To use the pieces on your current board, choose **Laurel Court** in **Piece library**.
 

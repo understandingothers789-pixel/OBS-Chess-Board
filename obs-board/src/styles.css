@@ -372,6 +372,11 @@ button.dark:hover {
   object-fit: contain;
   filter: drop-shadow(0 2px 1px #15231a35);
 }
+.piece .piece-visual[data-glass] {
+  width: 100%;
+  height: 100%;
+  filter: none;
+}
 .moving-piece {
   z-index: 5;
 }

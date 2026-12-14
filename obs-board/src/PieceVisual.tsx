@@ -63,6 +63,7 @@ export const PieceVisual = memo(function PieceVisual({
   ) : (
     <img
       className="piece-visual"
+      data-glass={set === "Glass" || undefined}
       src={source}
       alt=""
       draggable={false}

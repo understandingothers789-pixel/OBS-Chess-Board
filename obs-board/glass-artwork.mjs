@@ -1,69 +1,67 @@
-// Vector interpretations of the supplied Glass screenshots, in a 100-unit square.
+// Paths use the 98px squares in the supplied reference, including their margins.
+// Keep the silhouette stroke opaque while the board shows through the glass.
 const pieces = {
   P: `
-    <circle cx="50" cy="31" r="13" fill="url(#orb)"/>
-    <path d="M46 48Q43 69 32 78H68Q57 69 54 48Z"/>
-    <rect x="33" y="42" width="34" height="8" rx="5" fill="url(#rim)"/>
-    <rect x="23" y="77" width="54" height="10" rx="4" fill="url(#rim)"/>
-    <rect x="22" y="87" width="56" height="9" rx="3" fill="url(#rim)"/>`,
+    <circle cx="49" cy="31" r="11.6" fill="url(#orb)"/>
+    <path d="M43 47Q41 64 32 72H66Q57 64 55 47Z"/>
+    <path d="M34 46C29 39 42 40.5 49 40.5S69 39 64 46Q62 49 49 48Q36 49 34 46Z" fill="url(#rim)"/>
+    <path d="M25 80Q22 74 28 71.5H70Q76 74 73 80Z" fill="url(#rim)"/>
+    <rect x="24.5" y="80" width="49" height="8.5" rx="2.5" fill="url(#rim)"/>`,
   R: `
-    <path d="M28 37H72L74 80H26Z"/>
-    <path d="M18 18H32V25H43L45 17H55L57 25H68V18H82V33L73 41Q50 43 27 41L18 33Z" fill="url(#rim)"/>
-    <path d="M13 96V87L21 85L23 76Q50 73 77 76L79 85L87 87V96Z" fill="url(#rim)"/>
-    <path class="glint" d="M30 47L33 69L38 70Z"/>`,
+    <path d="M28 39H70L70.5 72H27.5Z"/>
+    <path d="M20.5 19H33.5V25.5H41.5L43.5 19H54.5L56.5 25.5H64.5V19H77.5V32.5L70 40Q49 41 28 40L20.5 32.5Z"/>
+    <path d="M16 88.5V80L23.5 79L24.5 71Q49 68 73.5 71L74.5 79L82 80V88.5Z" fill="url(#rim)"/>
+    <path class="shine" d="M26 79Q49 74 72 79Q49 76 26 79M30 42L34 65L39 68Z"/>`,
   N: `
-    <path d="M34 96Q28 85 43 71L57 59L56 50Q49 56 42 61L26 76Q20 81 19 74Q14 76 12 72Q9 73 8 68Q7 62 12 57L21 42Q21 35 29 28L26 19Q26 12 39 22L43 12Q45 5 53 18Q80 16 91 50Q97 69 94 96Z"/>
-    <path class="line" d="M29 28L35 24M53 18L57 24M12 72L17 68M19 74L22 70M56 50L54 40"/>
-    <path class="glint" d="M33 81Q35 75 57 58L59 49Q65 58 53 66L39 82L36 94Z"/>
-    <path class="line" d="M59 25L62 22M63 27L67 24M67 30L71 26M70 33L75 29M73 36L78 32M76 40L81 35M79 44L84 39M81 48L86 43M83 52L88 47M85 56L90 52M86 61L91 57M87 66L92 62M88 71L92 68"/>
-    <ellipse cx="36" cy="36" rx="3.5" ry="1.8" transform="rotate(-48 36 36)" fill="url(#eye)"/>
-    <path class="line" d="M14 65L16 62"/>`,
+    <path d="M30 88.5C25 78 38 68 49 58Q52 56 50 51Q39 58 24 71Q19 75 18 69Q13 72 11.5 65Q10 61 14 55L23 40Q23 34 30 27C25 17 28 14 39 21L42 13Q44 8 51 19C80 16 90 53 85 88.5Z"/>
+    <path class="shine" d="M13 59L25 40Q26 32 38 25L29 40L25 43ZM32 87Q30 75 51 59Q55 56 52 43Q61 55 51 63Q37 75 37 87Z"/>
+    <path class="line" d="M30 27L35 24M51 19L54 23M14 70L18 66M18 69L22 66M50 51Q51 45 48 39M15 62L17 60"/>
+    <path class="line" d="M55 25L58 22M59 27L62 24M62 30L66 26M65 33L70 28M68 36L73 31M71 39L76 34M73 42L78 37M75 46L80 41M77 50L81 46M79 54L82 51M80 58L83 55M81 62L83 60M81 65L82 64"/>
+    <ellipse cx="35.7" cy="36" rx="2.9" ry="1.45" transform="rotate(-48 35.7 36)" fill="url(#rim)"/>`,
   B: `
-    <path d="M36 58L25 71Q50 83 75 71L64 58Z"/>
-    <path d="M50 13Q26 30 25 46Q25 62 50 63Q75 62 75 46Q74 30 50 13Z" fill="url(#orb)"/>
-    <circle cx="50" cy="12" r="7.5" fill="url(#orb)"/>
-    <path d="M47 28H53V37H63V43H53V53H47V43H37V37H47Z" fill="url(#eye)"/>
-    <path class="line" d="M36 71Q50 76 64 71"/>
-    <path d="M3 84Q12 76 31 81Q49 88 50 78Q51 88 69 81Q88 76 97 84L89 96Q79 90 64 94Q55 97 50 90Q45 97 36 94Q21 90 11 96Z" fill="url(#rim)"/>`,
+    <path d="M37 55L26.5 67Q49 80 70.5 67L60 55Z" fill="url(#rim)"/>
+    <path class="line" d="M36 66Q49 71 61 66"/>
+    <path d="M44 19A7 7 0 1 1 53.5 19C82 41 71 59 49 58.5C26 59 15 41 44 19Z" fill="url(#orb)"/>
+    <path d="M46 28H51.5V36H59.5V41.5H51.5V50H46V41.5H37.5V36H46Z" fill="url(#rim)"/>
+    <path d="M6 78Q14 71 31 76Q41 80 40 73Q49 75 57 73Q56 80 66 76Q83 71 90 78L83 88.5Q75 83 62 87.5Q52 91 48 83Q45 91 34 87.5Q21 83 13 88.5Z" fill="url(#rim)"/>`,
   Q: `
-    <path d="M16 45Q50 24 84 45L74 73H26Z" fill="url(#orb)"/>
-    <path d="M10 22L15 60L26 74Q50 66 74 74L85 60L90 22Q76 57 61 54Q54 53 50 14Q46 53 39 54Q24 57 10 22Z"/>
-    <circle cx="10" cy="22" r="6.5" fill="url(#orb)"/>
-    <circle cx="50" cy="14" r="6.5" fill="url(#orb)"/>
-    <circle cx="90" cy="22" r="6.5" fill="url(#orb)"/>
-    <path d="M26 73Q50 64 74 73L82 90Q50 102 18 90Z" fill="url(#rim)"/>
-    <path class="line" d="M29 79Q50 72 71 79M35 84Q50 79 65 84"/>`,
+    <path d="M20 42Q49 27 78 42Q72 56 59 50Q55 49 52 35H46Q43 49 39 50Q26 56 20 42Z" fill="url(#orb)"/>
+    <path d="M14 29L17 57Q19 63 26 68Q49 61 72 68Q79 63 81 57L84 29C75 42 72 56 59 50Q54 48 49 21Q44 48 39 50C26 56 23 42 13 24Z"/>
+    <circle cx="13" cy="23" r="5.9" fill="url(#orb)"/>
+    <circle cx="49" cy="15.5" r="5.9" fill="url(#orb)"/>
+    <circle cx="85" cy="23" r="5.9" fill="url(#orb)"/>
+    <path d="M26 68Q49 60 72 68L78 83Q49 94 20 83Z" fill="url(#rim)"/>
+    <path class="line" d="M31 73Q49 67 67 73M36 78Q49 74 62 78"/>`,
   K: `
-    <path d="M50 21Q31 30 50 66Q69 30 50 21Z" fill="url(#orb)"/>
-    <circle cx="50" cy="19" r="7.5" fill="url(#orb)"/>
-    <path d="M24 74C-8 60 11 25 31 33Q40 36 50 64L49 75Z" fill="url(#orb)"/>
-    <path d="M76 74C108 60 89 25 69 33Q60 36 50 64L51 75Z" fill="url(#orb)"/>
-    <path d="M23 71Q50 55 77 71V91Q50 102 23 91Z"/>
-    <path class="line" d="M27 78Q50 70 73 78M32 84Q50 78 68 84"/>`,
+    <path d="M49 25Q30 33 49 60Q68 33 49 25Z" fill="url(#orb)"/>
+    <circle cx="49" cy="20" r="6.6" fill="url(#orb)"/>
+    <path d="M24.5 68C-9 51 23 21 38 36L49 59Q29 59 24.5 66Z" fill="url(#orb)"/>
+    <path d="M73.5 68C107 51 75 21 60 36L49 59Q69 59 73.5 66Z" fill="url(#orb)"/>
+    <path d="M24.5 66Q29 59 49 59Q69 59 73.5 66V83C70 90 28 90 24.5 83Z"/>
+    <path class="line" d="M31 73Q49 67 67 73M36 78Q49 74 62 78"/>`,
 };
 
 function glassPiece(type, white) {
-  const [bright, middle, edge, eye] = white
-    ? ["#ffffff", "#efece1", "#b7b1a6", "#242424"]
-    : ["#aaaead", "#515657", "#151918", "#dadfdb"];
-  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  const [bright, middle, edge] = white
+    ? ["#fff", "#e8e7df", "#bcbab2"]
+    : ["#a2a4a5", "#505153", "#333436"];
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 98 98">
     <defs>
-      <linearGradient id="body" x2="1" y2=".18">
+      <linearGradient id="body" x2="1" y2=".13">
         <stop stop-color="${middle}"/><stop offset=".24" stop-color="${bright}"/>
-        <stop offset=".67" stop-color="${middle}"/><stop offset="1" stop-color="${edge}"/>
+        <stop offset=".6" stop-color="${middle}"/><stop offset="1" stop-color="${edge}"/>
       </linearGradient>
-      <linearGradient id="rim" x2=".72" y2=".64">
-        <stop stop-color="${bright}"/><stop offset=".53" stop-color="${middle}"/>
+      <linearGradient id="rim" x2=".87" y2=".42">
+        <stop stop-color="${bright}"/><stop offset=".55" stop-color="${middle}"/>
         <stop offset="1" stop-color="${edge}"/>
       </linearGradient>
-      <radialGradient id="orb" cx=".27" cy=".22" r=".86">
-        <stop stop-color="${bright}"/><stop offset=".48" stop-color="${middle}"/>
+      <radialGradient id="orb" cx=".19" cy=".17" r=".94">
+        <stop stop-color="${bright}"/><stop offset=".59" stop-color="${middle}"/>
         <stop offset="1" stop-color="${edge}"/>
       </radialGradient>
-      <linearGradient id="eye"><stop stop-color="${eye}"/></linearGradient>
     </defs>
-    <style>.line{fill:none;stroke-width:1.8}.glint{fill:white;opacity:.36;stroke:none}</style>
-    <g fill="url(#body)" fill-opacity="${white ? 0.79 : 0.92}" stroke="#101212" stroke-width="2.15" stroke-linejoin="round" stroke-linecap="round">
+    <style>.line{fill:none}.shine{fill:white;opacity:.28;stroke:none}</style>
+    <g fill="url(#body)" fill-opacity="${white ? .68 : .94}" stroke="#050505" stroke-width="1.68" stroke-linejoin="round" stroke-linecap="round">
       ${pieces[type]}
     </g>
   </svg>`;
